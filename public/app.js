@@ -307,6 +307,11 @@ function showPageEditor(product) {
     <h2 style="margin-top:20px;">📖 Edit Your Product</h2>
 
     <p><strong>${escapeHTML(product.title)}</strong></p>
+    <button class="btn" id="generateOutlineButton">
+  Generate Product Outline
+</button>
+
+<div id="productOutline" style="margin:15px 0;"></div>
 
     <div id="pageList" style="margin:15px 0;"></div>
 
@@ -332,7 +337,24 @@ function showPageEditor(product) {
 
   const pageList = document.getElementById("pageList");
   const pageEditor = document.getElementById("pageEditor");
+const generateOutlineButton = document.getElementById("generateOutlineButton");
+const productOutline = document.getElementById("productOutline");
 
+generateOutlineButton.addEventListener("click", () => {
+  const outline = generateProductOutline(product);
+
+  productOutline.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Suggested Product Outline";
+  productOutline.appendChild(heading);
+
+  outline.forEach((section, index) => {
+    const item = document.createElement("p");
+    item.textContent = `${index + 1}. ${section}`;
+    productOutline.appendChild(item);
+  });
+});
   function renderPages() {
     pageList.innerHTML = "";
 
