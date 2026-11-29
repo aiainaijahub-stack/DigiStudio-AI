@@ -730,6 +730,7 @@ if (layout === "reflection") {
   workspace.scrollIntoView({ behavior: "smooth" });
 }
 // ProblemFinder AI Research Import
+ 
 document.getElementById("importProblemFinderBtn")
   .addEventListener("click", () => {
     const fileInput = document.getElementById("problemFinderImport");
@@ -746,7 +747,6 @@ document.getElementById("importProblemFinderBtn")
       try {
         const data = JSON.parse(event.target.result);
 
-        // Support both new and old export formats
         const opportunities = Array.isArray(data.opportunities)
           ? data.opportunities
           : data.opportunity
@@ -758,17 +758,140 @@ document.getElementById("importProblemFinderBtn")
           return;
         }
 
-        const saved = JSON.parse(
-          localStorage.getItem("digistudio_products") || "[]"
-        );
+        const productTypes = [
+          "Ebooks",
+          "Workbooks",
+          "Templates",
+          "Mini Courses",
+          "Product Bundles",
+          "Product Design",
+          "Planners",
+          "Financial Trackers",
+          "Business Plans",
+          "Social Media Kits",
+          "Recipe Books",
+          "Study Guides",
+          "Activity Books",
+          "Reports",
+          "Invitations",
+          "Checklists",
+          "Presentation Slides",
+          "Custom Product"
+        ];
 
-        const newProjects = opportunities.map((opp, index) => {
+        function detectProductType(opp) {
+          const text = JSON.stringify(opp).toLowerCase();
+
+          if (
+            (text.includes("spreadsheet") ||
+             text.includes("google sheets") ||
+             text.includes("calculator")) &&
+            (text.includes("checklist") ||
+             text.includes("printable pdf") ||
+             text.includes("pdf"))
+          ) {
+            return "Product Bundles";
+          }
+
+          if (text.includes("mini course") ||
+              text.includes("online course")) {
+            return "Mini Courses";
+          }
+
+          if (text.includes("financial tracker") ||
+              text.includes("expense tracker")) {
+            return "Financial Trackers";
+          }
+
+          if (text.includes("social media kit")) {
+            return "Social Media Kits";
+          }
+
+          if (text.includes("business plan")) {
+            return "Business Plans";
+          }
+
+          if (text.includes("workbook")) {
+            return "Workbooks";
+          }
+
+          if (text.includes("planner")) {
+            return "Planners";
+          }
+
+          if (text.includes("checklist")) {
+            return "Checklists";
+          }
+
+          if (text.includes("spreadsheet") ||
+              text.includes("google sheets") ||
+              text.includes("excel template")) {
+            return "Templates";
+          }
+
+          if (text.includes("template")) {
+            return "Templates";
+          }
+
+          if (text.includes("ebook") ||
+              text.includes("e-book")) {
+            return "Ebooks";
+          }
+
+          if (text.includes("recipe book")) {
+            return "Recipe Books";
+          }
+
+          if (text.includes("study guide")) {
+            return "Study Guides";
+          }
+
+          if (text.includes("activity book")) {
+            return "Activity Books";
+          }
+
+          if (text.includes("presentation slides")) {
+            return "Presentation Slides";
+          }
+
+          if (text.includes("report")) {
+            return "Reports";
+          }
+
+          return "Custom Product";
+        }
+
+        const newProjects = [];
+
+        opportunities.forEach((opp, index) => {
           const title = opp.title || "Imported Opportunity";
+          const detectedType = detectProductType(opp);
 
-          return {
+          const choice = prompt(
+            "Opportunity: " + title +
+            "\n\nDetected product format: " + detectedType +
+            "\n\nEnter a product type to confirm or change it:\n\n" +
+            productTypes.join(", "),
+            detectedType
+          );
+
+          if (choice === null) {
+            return;
+          }
+
+          const selectedType = productTypes.find(
+            type => type.toLowerCase() === choice.trim().toLowerCase()
+          );
+
+          if (!selectedType) {
+            alert("Invalid product type. This opportunity was skipped.");
+            return;
+          }
+
+          newProjects.push({
             id: Date.now().toString() + "-" + index,
             title: title,
-            type: "Ebooks",
+            type: selectedType,
             problem: opp.specificProblem || "",
             audience: opp.targetCustomer || "",
             design: "Modern and professional",
@@ -779,8 +902,17 @@ document.getElementById("importProblemFinderBtn")
               }
             ],
             createdAt: new Date().toISOString()
-          };
+          });
         });
+
+        if (newProjects.length === 0) {
+          alert("No opportunities were imported.");
+          return;
+        }
+
+        const saved = JSON.parse(
+          localStorage.getItem("digistudio_products") || "[]"
+        );
 
         saved.unshift(...newProjects);
 
@@ -804,7 +936,8 @@ document.getElementById("importProblemFinderBtn")
     };
 
     reader.readAsText(file);
-  });        
+  });
+       
           
   
 // Start application
