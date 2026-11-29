@@ -227,8 +227,65 @@ function displaySavedProjects() {
     savedList.appendChild(item);
   });
 }
+// DigiStudio Product Outline Builder
 
+function generateProductOutline(product) {
+  const type = (product.type || "").toLowerCase();
+
+  let outline = [];
+
+  if (type === "ebooks") {
+    outline = [
+      "Introduction",
+      "Understanding the Problem",
+      "Why This Problem Happens",
+      "Practical Solutions",
+      "Step-by-Step Action Plan",
+      "Common Mistakes to Avoid",
+      "Conclusion and Next Steps"
+    ];
+  } else if (type === "workbooks") {
+    outline = [
+      "Introduction",
+      "How to Use This Workbook",
+      "Exercise 1: Understanding Your Situation",
+      "Exercise 2: Planning Your Solution",
+      "Exercise 3: Taking Action",
+      "Progress Review",
+      "Final Action Plan"
+    ];
+  } else if (type === "product bundles") {
+    outline = [
+      "Main Guide",
+      "Quick Start Checklist",
+      "Practical Worksheet",
+      "Tracking Template",
+      "Instructions for Using the Bundle"
+    ];
+  } else if (type === "financial trackers") {
+    outline = [
+      "Getting Started",
+      "Income Records",
+      "Expense Records",
+      "Budget Tracker",
+      "Profit and Loss Summary",
+      "Monthly Review"
+    ];
+  } else {
+    outline = [
+      "Introduction",
+      "How to Use This Product",
+      "Main Section 1",
+      "Main Section 2",
+      "Practical Action Steps",
+      "Review and Next Steps"
+    ];
+  }
+
+  return outline;
+      }
 // Product page editor
+
 function showPageEditor(product) {
   if (!product.pages) {
     product.pages = [];
