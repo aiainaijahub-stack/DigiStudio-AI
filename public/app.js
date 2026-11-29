@@ -310,7 +310,9 @@ function showPageEditor(product) {
     <button class="btn" id="generateOutlineButton">
   Generate Product Outline
 </button>
-
+<button class="btn btn-secondary" id="addOutlinePagesButton" style="margin-top:10px;">
+  Add Outline Sections as Pages
+</button>
 <div id="productOutline" style="margin:15px 0;"></div>
 
     <div id="pageList" style="margin:15px 0;"></div>
@@ -339,7 +341,30 @@ function showPageEditor(product) {
   const pageEditor = document.getElementById("pageEditor");
 const generateOutlineButton = document.getElementById("generateOutlineButton");
 const productOutline = document.getElementById("productOutline");
+const addOutlinePagesButton = document.getElementById("addOutlinePagesButton");
 
+addOutlinePagesButton.addEventListener("click", () => {
+  const outline = generateProductOutline(product);
+  let added = 0;
+
+  outline.forEach(section => {
+    const exists = product.pages.some(
+      page => page.title === section
+    );
+
+    if (!exists) {
+      DigiStudioPages.addPage(product, section, "");
+      added++;
+    }
+  });
+
+  renderPages();
+
+  pageEditor.textContent =
+    added > 0
+      ? `${added} outline pages added. Open each page to edit it, then save.`
+      : "These outline pages already exist.";
+});
 generateOutlineButton.addEventListener("click", () => {
   const outline = generateProductOutline(product);
 
