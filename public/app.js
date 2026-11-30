@@ -214,7 +214,7 @@ function displaySavedProjects() {
     deleteButton.textContent = "Delete Project";
     deleteButton.className = "btn";
     deleteButton.style.cssText =
-      "margin:8px 0 0 8px;background:#b42318;";
+     "margin:8px 0 0 8px;background:#b42318;";
 
     deleteButton.addEventListener("click", () => {
       if (confirm("Delete this saved project?")) {
@@ -481,7 +481,10 @@ function editPage(page) {
         style="white-space:pre-wrap;line-height:1.8;"></div>
       <div id="previewExtra"></div>
     </div>
-
+    <button class="btn" id="generatePageContentButton"
+      style="background:#157347;margin-bottom:10px;">
+      Generate Page Content
+    </button>
     <button class="btn" id="updatePageButton">
       Update Page
     </button>
@@ -773,7 +776,174 @@ if (layout === "reflection") {
   titleInput.addEventListener("input", updatePreview);
   contentInput.addEventListener("input", updatePreview);
   layoutInput.addEventListener("change", updatePreview);
+document.getElementById("generatePageContentButton")
+  .addEventListener("click", () => {
+    const pageTitle = titleInput.value.trim();
+    const type = product.type || "Custom Product";
+    const audience = product.targetCustomer || "the target customer";
+    const productTitle = product.title || "this product";
 
+    let draft = "";
+
+    if (type === "Workbooks") {
+      draft = `# ${pageTitle}
+
+## Learning Objective
+This section will help you understand and work through ${pageTitle.toLowerCase()}.
+
+## Your Task
+Take time to examine your current situation and write down your thoughts.
+
+## Exercise
+1. What do you already know about this topic?
+2. What challenges are you currently facing?
+3. What practical step can you take today?
+
+## Action Plan
+Write down one action you will take, when you will take it, and how you will measure your progress.
+
+## Reflection
+Review your answers and identify what you have learned.`;
+    } else if (type === "Financial Trackers") {
+      draft = `# ${pageTitle}
+
+## Purpose
+Use this section of ${productTitle} to organize and monitor your financial information.
+
+## Records to Track
+- Date
+- Description
+- Amount
+- Category
+- Notes
+
+## Instructions
+Record your financial information regularly. Check entries for accuracy and keep supporting records where available.
+
+## Review
+Compare your records and identify areas that need attention.`;
+    } else if (type === "Planners") {
+      draft = `# ${pageTitle}
+
+## Planning Priorities
+Write down the most important things you need to accomplish.
+
+## Tasks
+1. ______________________
+2. ______________________
+3. ______________________
+
+## Schedule
+- Task:
+- Deadline:
+- Status:
+
+## Notes
+Record ideas, reminders and important information here.
+
+## Review
+What have you completed? What needs to be moved to another date?`;
+    } else if (type === "Checklists") {
+      draft = `# ${pageTitle}
+
+## Checklist
+
+[ ] Step 1: Identify what needs to be done.
+
+[ ] Step 2: Gather the materials or information you need.
+
+[ ] Step 3: Complete the main task.
+
+[ ] Step 4: Review your work.
+
+[ ] Step 5: Confirm that everything is complete.
+
+## Notes
+Use this space to record important reminders.`;
+    } else if (type === "Presentation Slides") {
+      draft = `# ${pageTitle}
+
+## Main Message
+Explain the main idea of this slide in one clear sentence.
+
+## Key Points
+- First important point
+- Second important point
+- Third important point
+
+## Example
+Add a practical example that helps the audience understand.
+
+## Speaker Notes
+Explain what you will say when presenting this slide.`;
+    } else if (type === "Templates") {
+      draft = `# ${pageTitle}
+
+## Purpose
+This template helps ${audience} organize information and complete an important task.
+
+## Information to Complete
+- Date:
+- Name:
+- Purpose:
+- Details:
+
+## Instructions
+Fill in each section with accurate and relevant information. Adapt the template to your situation.
+
+## Notes
+Add additional information where needed.`;
+    } else if (type === "Product Bundles") {
+      draft = `# ${pageTitle}
+
+## Purpose
+This component is part of ${productTitle}.
+
+## How to Use
+1. Read the instructions carefully.
+2. Use the included tool or worksheet.
+3. Apply it to your own situation.
+4. Review your progress.
+
+## Practical Activity
+Write down what you need to do and begin working through the steps.
+
+## Next Step
+Use the other components in this bundle to continue.`;
+    } else {
+      draft = `# ${pageTitle}
+
+## Introduction
+This section of ${productTitle} focuses on ${pageTitle.toLowerCase()}.
+
+## Understanding the Topic
+Explain the main idea in simple language. Identify why it matters and how it relates to the needs of ${audience}.
+
+## Practical Steps
+1. Identify the problem or goal.
+2. Examine the available options.
+3. Choose a practical approach.
+4. Apply the approach.
+5. Review the results.
+
+## Practical Example
+Provide a realistic example that demonstrates how this approach can be used.
+
+## Action Steps
+Write down three actions you can take:
+
+1. ______________________
+2. ______________________
+3. ______________________
+
+## Summary
+Review the key ideas and decide what to do next.`;
+    }
+
+    contentInput.value = draft;
+    updatePreview();
+
+  });
   document.getElementById("updatePageButton")
     .addEventListener("click", () => {
       DigiStudioPages.updatePage(
