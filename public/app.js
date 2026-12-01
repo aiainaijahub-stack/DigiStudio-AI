@@ -780,91 +780,357 @@ document.getElementById("generatePageContentButton")
   .addEventListener("click", () => {
     const pageTitle = titleInput.value.trim();
     const type = product.type || "Custom Product";
-    const audience = product.targetCustomer || "the target customer";
+    const audience = product.targetCustomer || "your target audience";
     const productTitle = product.title || "this product";
+    const title = pageTitle.toLowerCase();
 
     let draft = "";
 
-    if (type === "Workbooks") {
+    // MAIN GUIDE
+    if (title.includes("main guide")) {
       draft = `# ${pageTitle}
 
-## Learning Objective
-This section will help you understand and work through ${pageTitle.toLowerCase()}.
+## Understanding the Problem
+Explain the problem this product is designed to solve for ${audience}.
 
-## Your Task
-Take time to examine your current situation and write down your thoughts.
+## Why This Problem Matters
+Describe how this problem affects daily activities, costs, decisions or results.
 
-## Exercise
-1. What do you already know about this topic?
-2. What challenges are you currently facing?
-3. What practical step can you take today?
+## Practical Solutions
+Explain realistic approaches the reader can use to address the problem.
+
+## Step-by-Step Guide
+1. Identify your current situation.
+2. Gather the information you need.
+3. Compare possible solutions.
+4. Choose an approach.
+5. Apply your plan.
+6. Review your results.
+
+## Practical Example
+Provide a realistic example of someone facing this problem and applying a solution.
+
+## Common Mistakes
+Explain mistakes people make and how to avoid them.
 
 ## Action Plan
-Write down one action you will take, when you will take it, and how you will measure your progress.
+List the actions the reader should take next.`;
+    }
 
-## Reflection
-Review your answers and identify what you have learned.`;
-    } else if (type === "Financial Trackers") {
+    // CHECKLIST
+    else if (title.includes("checklist")) {
+      draft = `# ${pageTitle}
+
+## Preparation
+[ ] Identify the task or goal.
+
+[ ] Gather the information you need.
+
+[ ] Prepare the necessary materials.
+
+[ ] Confirm your budget and requirements.
+
+## Before Taking Action
+[ ] Compare available options.
+
+[ ] Confirm important costs.
+
+[ ] Record relevant information.
+
+## During the Process
+[ ] Follow your plan.
+
+[ ] Keep records of expenses or activities.
+
+[ ] Check for mistakes or missing information.
+
+## After Completion
+[ ] Review what you have done.
+
+[ ] Record the results.
+
+[ ] Identify improvements for next time.
+
+## Notes
+Write down additional reminders here.`;
+    }
+
+    // WORKSHEET
+    else if (title.includes("worksheet")) {
+      draft = `# ${pageTitle}
+
+## Worksheet Purpose
+Use this worksheet to examine your situation and plan a practical solution.
+
+## Part 1: Understand Your Situation
+What problem are you trying to solve?
+
+________________________________
+
+What is causing this problem?
+
+________________________________
+
+How does this problem affect you?
+
+________________________________
+
+## Part 2: Explore Solutions
+What solutions are available?
+
+1. ______________________________
+
+2. ______________________________
+
+3. ______________________________
+
+## Part 3: Choose Your Plan
+Which solution will you try first?
+
+________________________________
+
+Why did you choose it?
+
+________________________________
+
+## Part 4: Action
+What will you do first?
+
+________________________________
+
+When will you do it?
+
+________________________________
+
+## Review
+What did you learn from completing this worksheet?`;
+    }
+
+    // TRACKING TEMPLATE
+    else if (title.includes("tracking template") ||
+             title.includes("tracker")) {
       draft = `# ${pageTitle}
 
 ## Purpose
-Use this section of ${productTitle} to organize and monitor your financial information.
+Use this template to record, organize and review your information.
 
-## Records to Track
-- Date
-- Description
-- Amount
-- Category
-- Notes
+## Record Table
+
+| Date | Description | Amount | Notes |
+|------|-------------|--------|------|
+|      |             |        |      |
+|      |             |        |      |
+|      |             |        |      |
+|      |             |        |      |
+|      |             |        |      |
 
 ## Instructions
-Record your financial information regularly. Check entries for accuracy and keep supporting records where available.
+1. Enter each record as it happens.
+2. Use accurate amounts and descriptions.
+3. Review your records regularly.
+4. Correct errors when identified.
 
-## Review
-Compare your records and identify areas that need attention.`;
-    } else if (type === "Planners") {
+## Summary
+Total recorded amount: __________
+
+Important observations: __________
+
+Next action: __________`;
+    }
+
+    // HOW TO USE / INSTRUCTIONS
+    else if (title.includes("instructions") ||
+             title.includes("how to use")) {
       draft = `# ${pageTitle}
 
-## Planning Priorities
-Write down the most important things you need to accomplish.
+## Welcome
+This section explains how to use ${productTitle}.
+
+## Step 1: Start With the Main Guide
+Read the main guide to understand the problem and the suggested solutions.
+
+## Step 2: Use the Checklist
+Follow the checklist to make sure you do not overlook important tasks.
+
+## Step 3: Complete the Worksheet
+Write down your situation, possible solutions and action plan.
+
+## Step 4: Use the Tracking Tool
+Record relevant activities, expenses or results.
+
+## Step 5: Review Your Progress
+Check your records and identify what needs improvement.
+
+## Important Tip
+Use each component in the bundle in the order that works best for your situation.`;
+    }
+
+    // INTRODUCTION
+    else if (title.includes("introduction")) {
+      draft = `# ${pageTitle}
+
+## Welcome
+Welcome to ${productTitle}.
+
+This product is designed to help ${audience} understand a problem and work toward practical solutions.
+
+## What You Will Learn
+- Understand the problem.
+- Identify possible solutions.
+- Make better informed decisions.
+- Take practical action.
+- Review your progress.
+
+## How This Product Helps
+Explain the benefits of applying the guidance and tools contained in this product.
+
+## Getting Started
+Begin by identifying your current situation and the result you want to achieve.
+
+## Let's Begin
+Use the following sections to work toward your goal.`;
+    }
+
+    // CONCLUSION
+    else if (title.includes("conclusion") ||
+             title.includes("next steps") ||
+             title.includes("action plan")) {
+      draft = `# ${pageTitle}
+
+## Review What You Learned
+Summarize the most important lessons from ${productTitle}.
+
+## Your Next Actions
+1. Identify your most important priority.
+2. Choose one practical action.
+3. Set a date to complete it.
+4. Record your progress.
+5. Review your results.
+
+## Progress Review
+What have you accomplished?
+
+________________________________
+
+What still needs attention?
+
+________________________________
+
+## Your Commitment
+The next action I will take is:
+
+________________________________
+
+My target date is:
+
+________________________________
+
+## Final Reminder
+Consistent small actions can help you make progress toward your goals.`;
+    }
+
+    // WORKBOOK-SPECIFIC CONTENT
+    else if (type === "Workbooks") {
+      draft = `# ${pageTitle}
+
+## Learning Goal
+Understand the main lesson covered in this section.
+
+## Activity
+Describe your current situation related to this topic.
+
+## Exercise 1
+What do you currently know?
+
+________________________________
+
+## Exercise 2
+What challenges do you face?
+
+________________________________
+
+## Exercise 3
+Write down three possible solutions.
+
+1. ______________________________
+
+2. ______________________________
+
+3. ______________________________
+
+## Action
+Choose one solution and explain how you will apply it.
+
+## Reflection
+What have you learned?`;
+    }
+
+    // PLANNER-SPECIFIC CONTENT
+    else if (type === "Planners") {
+      draft = `# ${pageTitle}
+
+## Main Priority
+________________________________
 
 ## Tasks
-1. ______________________
-2. ______________________
-3. ______________________
+1. ______________________________
+
+2. ______________________________
+
+3. ______________________________
+
+4. ______________________________
+
+5. ______________________________
 
 ## Schedule
-- Task:
-- Deadline:
-- Status:
+| Task | Date | Status |
+|------|------|------|
+|      |      |      |
+|      |      |      |
+|      |      |      |
 
 ## Notes
-Record ideas, reminders and important information here.
+________________________________
 
 ## Review
-What have you completed? What needs to be moved to another date?`;
-    } else if (type === "Checklists") {
+What did you complete?
+
+What should you do next?`;
+    }
+
+    // FINANCIAL TRACKER
+    else if (type === "Financial Trackers") {
       draft = `# ${pageTitle}
 
-## Checklist
+## Financial Records
 
-[ ] Step 1: Identify what needs to be done.
+| Date | Income | Expense | Description |
+|------|-------|---------|------------|
+|      |       |         |            |
+|      |       |         |            |
+|      |       |         |            |
+|      |       |         |            |
 
-[ ] Step 2: Gather the materials or information you need.
+## Summary
+Total income: __________
 
-[ ] Step 3: Complete the main task.
+Total expenses: __________
 
-[ ] Step 4: Review your work.
+Balance: __________
 
-[ ] Step 5: Confirm that everything is complete.
+## Review
+Which expenses can you reduce?
 
-## Notes
-Use this space to record important reminders.`;
-    } else if (type === "Presentation Slides") {
+What needs to be recorded next?`;
+    }
+
+    // PRESENTATION SLIDES
+    else if (type === "Presentation Slides") {
       draft = `# ${pageTitle}
 
 ## Main Message
-Explain the main idea of this slide in one clear sentence.
+Write the central message of this slide.
 
 ## Key Points
 - First important point
@@ -872,78 +1138,51 @@ Explain the main idea of this slide in one clear sentence.
 - Third important point
 
 ## Example
-Add a practical example that helps the audience understand.
+Provide a realistic example that explains the main message.
 
 ## Speaker Notes
-Explain what you will say when presenting this slide.`;
-    } else if (type === "Templates") {
+Explain how the presenter should discuss this slide.
+
+## Audience Action
+What should the audience learn or do?`;
+    }
+
+    // GENERAL PAGE-SPECIFIC FALLBACK
+    else {
       draft = `# ${pageTitle}
 
 ## Purpose
-This template helps ${audience} organize information and complete an important task.
+Explain what this section of ${productTitle} is designed to accomplish.
 
-## Information to Complete
-- Date:
-- Name:
-- Purpose:
-- Details:
+## Understanding ${pageTitle}
+Explain the subject in simple language relevant to ${audience}.
 
-## Instructions
-Fill in each section with accurate and relevant information. Adapt the template to your situation.
-
-## Notes
-Add additional information where needed.`;
-    } else if (type === "Product Bundles") {
-      draft = `# ${pageTitle}
-
-## Purpose
-This component is part of ${productTitle}.
-
-## How to Use
-1. Read the instructions carefully.
-2. Use the included tool or worksheet.
-3. Apply it to your own situation.
-4. Review your progress.
-
-## Practical Activity
-Write down what you need to do and begin working through the steps.
-
-## Next Step
-Use the other components in this bundle to continue.`;
-    } else {
-      draft = `# ${pageTitle}
-
-## Introduction
-This section of ${productTitle} focuses on ${pageTitle.toLowerCase()}.
-
-## Understanding the Topic
-Explain the main idea in simple language. Identify why it matters and how it relates to the needs of ${audience}.
-
-## Practical Steps
-1. Identify the problem or goal.
-2. Examine the available options.
-3. Choose a practical approach.
+## Practical Guidance
+1. Identify the situation.
+2. Understand the available options.
+3. Choose an appropriate approach.
 4. Apply the approach.
 5. Review the results.
 
-## Practical Example
-Provide a realistic example that demonstrates how this approach can be used.
+## Example
+Provide a practical example related to this section.
 
 ## Action Steps
-Write down three actions you can take:
+1. ______________________________
 
-1. ______________________
-2. ______________________
-3. ______________________
+2. ______________________________
 
-## Summary
-Review the key ideas and decide what to do next.`;
+3. ______________________________
+
+## Review
+Summarize the important lessons and next steps.`;
     }
 
     contentInput.value = draft;
     updatePreview();
-
   });
+
+
   document.getElementById("updatePageButton")
     .addEventListener("click", () => {
       DigiStudioPages.updatePage(
