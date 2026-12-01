@@ -782,6 +782,21 @@ document.getElementById("generatePageContentButton")
     const type = product.type || "Custom Product";
     const audience = product.targetCustomer || "your target audience";
     const productTitle = product.title || "this product";
+         const researchPage = Array.isArray(product.pages)
+      ? product.pages[0]
+      : null;
+
+    const research = product.problem ||
+      product.description ||
+      product.content ||
+      (researchPage && researchPage.content) ||
+      "";
+
+    const researchText = typeof research === "string"
+      ? research
+      : JSON.stringify(research);
+
+    const context = researchText ? researchText.slice(0, 4000) : "";   
     const title = pageTitle.toLowerCase();
 
     let draft = "";
@@ -1177,7 +1192,95 @@ Provide a practical example related to this section.
 ## Review
 Summarize the important lessons and next steps.`;
     }
+    // Research-specific content improvement
+    const researchTopic = (context + " " + productTitle + " " + pageTitle).toLowerCase();
 
+    if (
+      researchTopic.includes("transport") ||
+      researchTopic.includes("transportation") ||
+      researchTopic.includes("market woman")
+    ) {
+      if (title.includes("checklist")) {
+        draft += `
+
+## Transport Cost Actions
+
+[ ] Confirm transport fare before travelling.
+
+[ ] Compare available transport options.
+
+[ ] Record loading and unloading charges.
+
+[ ] Record transport expenses separately from other expenses.
+
+[ ] Check goods before leaving the loading point.
+
+[ ] Calculate how transportation affects the cost of each item.
+
+[ ] Review transport expenses after each trip.`;
+      } else if (title.includes("worksheet")) {
+        draft += `
+
+## Transport Cost Assessment
+
+Transport destination: __________________
+
+Transport fare: __________________
+
+Loading charges: __________________
+
+Other transport expenses: __________________
+
+Total transport expenses: __________________
+
+Number of items transported: __________________
+
+Transport cost per item: __________________
+
+## Cost Review
+What transport costs could be reduced?
+
+________________________________
+
+What alternative transport options could you compare?
+
+________________________________`;
+      } else if (
+        title.includes("tracking template") ||
+        title.includes("tracker")
+      ) {
+        draft += `
+
+## Transport Expense Records
+
+| Date | Destination | Fare | Loading | Other Costs | Total |
+|------|------------|------|--------|------------|-------|
+|      |            |      |        |            |       |
+|      |            |      |        |            |       |
+|      |            |      |        |            |       |
+|      |            |      |        |            |       |
+
+## Review
+Total transport expenses: __________
+
+Number of trips: __________
+
+Average cost per trip: __________`;
+      } else if (title.includes("main guide")) {
+        draft += `
+
+## Managing Transport Expenses
+
+Before travelling, compare transport options and confirm the total expected cost. Include loading, unloading and other charges.
+
+Keep transport expenses separate from other business expenses so you can see how much each trip costs.
+
+Whenever possible, calculate the transport cost per item to help you make informed pricing decisions.
+
+Record expenses after each trip and review them regularly to identify possible savings.`;
+                                                
+        }   
+      }
     contentInput.value = draft;
     updatePreview();
   });
